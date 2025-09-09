@@ -1,0 +1,453 @@
+
+
+
+
+
+<div id="gameArea">
+
+
+  
+  <!-- السلة -->
+
+  <div id="basket">
+    <span id="basketLabel"> IDEA Makers </span>
+    <div id="collectedPoints">
+      <div class="point prog">0</div>
+      <div class="point cashier">0</div>
+      <div class="point ads">0</div>
+      <div class="point maps">0</div>
+      <div class="point social">0</div>
+    </div>
+  </div>
+
+
+
+
+  <!-- لوحة النقاط -->
+  <div id="scoreBoard">Score: 0</div>
+<img id="logo-2" src="./logo-png.....2.png" alt="">
+  <!-- مؤشرات الخدمات -->
+  <div id="serviceIndicators">
+    
+    <div class="serviceIndicator" id="prog">برمجة 💻: 0 / 30</div>
+    <div class="serviceIndicator" id="cashier">برنامج كاشير💾: 0 / 30</div>
+    <div class="serviceIndicator" id="ads">إعلانات 📢: 0 / 30</div>
+    <div class="serviceIndicator" id="maps">خرائط جوجل 📍: 0 / 30</div>
+    <div class="serviceIndicator" id="social">سوشيال ميديا 📱: 0 / 30</div>
+  </div>
+</div>
+
+<!-- شاشة الفوز -->
+<div id="winScreen">
+  <div id="winContent">
+    <h2 id="winServiceName"></h2>
+    <h1>🎉 مبروك! حصلت على خصمك من IDEA Makers 🎉</h1>
+    <div id="collectedServices"></div>
+    <img src="./logo-png.....2.png" alt="IDEA Makers Logo" id="logo">
+    <p>خُد سكرين للشاشة دي وابعتها لنا على الواتساب لاستلام الخصم.</p>
+    <a href="https://ideamakers-eg.com/%d8%aa%d9%88%d8%a7%d8%b5%d9%84-%d9%85%d8%b9%d9%86%d8%a7/" target="_blank" id="ctaBtn">تواصل معنا</a>
+  </div>
+</div>
+
+
+
+<style>
+
+
+
+
+/* نسخ CSS من الملف الكامل هنا */
+body {
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:radial-gradient(circle at center, #008f75, #6f00c1);
+  overflow:hidden;
+  color:#fff;
+  text-align:center;
+
+      
+}
+
+#gameArea{
+  position:relative;width:100%;height:80vh;overflow:hidden;
+  
+  background:radial-gradient(circle at center, #00be9a, #6f00c1);}
+
+  #basket{
+  
+  position:absolute;bottom:20px;left:50%;transform:translateX(-50%);width:180px;height:70px;background:#fff;border-radius:25px;box-shadow:0 0 30px #fff;display:flex;flex-direction:column;align-items:center;}
+
+
+
+#basketLabel{
+  font-weight:bold;color:#6a0dad;margin-top:5px;}
+
+
+#collectedPoints{
+  display:flex;
+  justify-content:center;
+  margin-top:5px;
+  flex-wrap:wrap;
+}
+
+
+
+.point{width:28px;height:28px;border-radius:50%;margin:3px;display:flex;align-items:center;justify-content:center;font-weight:bold;color:#000;font-size:14px;animation:glowPoint 0.8s infinite alternate;}
+.point.prog{background:#FFD700;}
+.point.cashier{background:#00FF7F;}
+.point.ads{background:#1E90FF;}
+.point.maps{background:#FF69B4;}
+.point.social{background:#FFA500;}
+@keyframes glowPoint{from{box-shadow:0 0 5px #fff;}to{box-shadow:0 0 20px #fff;}}
+#scoreBoard{position:absolute;top:10px;left:10px;font-size:20px;font-weight:bold;}
+#serviceIndicators{
+  position:absolute;
+  top:50px;
+  left:10px;
+  font-size:30px;
+  text-align:left;
+}
+.serviceIndicator{margin-bottom:5px;}
+.service,.bomb{position:absolute;
+  width:70px;
+  height:70px;
+  border-radius:50%;
+  text-align:center;
+  line-height:70px;
+  font-weight:bold;
+  font-size:14px;
+  cursor:pointer;
+  user-select:none;}
+.service{animation:glow 1s infinite alternate;color:#000;}
+.bomb{background:rgb(201, 0, 0);color:#fff;animation:rotateBomb 1s linear infinite;}
+@keyframes rotateBomb{0%{transform:rotate(0deg);}100%{transform:rotate(360deg);}}
+@keyframes glow{from{box-shadow:0 0 10px #fff,0 0 20px #ff0;}to{box-shadow:0 0 30px #fff,0 0 60px #ff0;}}
+#winScreen{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.95);color:#fff;z-index:1000;padding-top:50px;text-align:center;}
+#logo{width:200px;margin:20px 0;animation:glow 1s infinite alternate;}
+#ctaBtn{display:inline-block;padding:15px 30px;background:#FFD700;color:#4b0082;font-size:18px;font-weight:bold;text-decoration:none;border-radius:10px;margin-top:20px;transition: transform 0.2s ease, background 0.2s ease;}
+#ctaBtn:hover{transform: scale(1.1);background:#fff;color:#6a0dad;}
+
+
+
+
+
+
+
+/* 📱 موبايل صغير جداً (عرض أقل من 480px) */
+
+@media (max-width: 480px) {
+  #basket {
+    width: 120px;
+    height: 50px;
+  }
+  #basketLabel {
+    font-size: 12px;
+  }
+  .point {
+    width: 10px;
+    height: 10px;
+    font-size: 10px;
+  }
+  #scoreBoard {
+    font-size: 14px;
+  }
+  #serviceIndicators {
+    font-size: 10px;
+    top: 20px;
+  }
+  .service, .bomb {
+    width: 50px;
+    height: 50px;
+    font-size: 10px;
+    line-height: 50px;
+  }
+  #winContent h1 {
+    font-size: 16px;
+  }
+  #ctaBtn {
+    font-size: 14px;
+    padding: 10px 20px;
+  }
+
+  #logo-2{
+    width: 5px;
+    height: 5px;
+    padding-left: 20px;
+    
+  }
+
+}
+
+
+
+/* 📲 التابلت (من 481px لحد 768px) */
+@media (min-width: 481px) and (max-width: 768px) {
+  #basket {
+    width: 150px;
+    height: 60px;
+  }
+  #basketLabel {
+    font-size: 14px;
+  }
+  .point {
+    width: 20px;
+    height: 20px;
+    font-size: 13px;
+  }
+  #scoreBoard {
+    font-size: 16px;
+    top: 50px;
+  }
+  #serviceIndicators {
+    
+    font-size: 20px;
+    top: 100px;
+  }
+  .service, .bomb {
+    width: 60px;
+    height: 60px;
+    font-size: 12px;
+    line-height: 60px;
+  }
+  #winContent h1 {
+    font-size: 18px;
+  }
+  #ctaBtn {
+    font-size: 16px;
+    padding: 12px 25px;
+  }
+
+  #logo-2{
+    width: 150px;
+    height: 150px;
+  }
+
+}
+
+/* 💻 اللابتوب و الكمبيوتر العادي (768px – 1200px) */
+@media (min-width: 769px) and (max-width: 1200px) {
+  #basket {
+    width: 250px;
+    height: 65px;
+  }
+  #basketLabel {
+    font-size: 15px;
+  }
+  #point {
+    width: 10px;
+    height: 10px;
+    font-size: 14px;
+  }
+  #scoreBoard {
+    font-size: 18px;
+  }
+  #serviceIndicators {
+    font-size: 25px;
+  }
+  .service, .bomb {
+    width: 65px;
+    height: 65px;
+    font-size: 13px;
+    line-height: 65px;
+  }
+  #winContent h1 {
+    font-size: 20px;
+  }
+  #ctaBtn {
+    font-size: 18px;
+    padding: 14px 28px;
+  }
+}
+
+/* 🖥️ شاشات أكبر من 1200px (ديسكتوب و شاشات كبيرة) */
+@media (min-width: 1201px) {
+  #basket {
+    width: 180px;
+    height: 70px;
+  }
+  #basketLabel {
+    font-size: 16px;
+  }
+  .point {
+    width: 30px;
+    height: 30px;
+    font-size: 15px;
+  }
+  #scoreBoard {
+    font-size: 20px;
+  }
+  #serviceIndicators {
+    font-size: 30px;
+  }
+  .service, .bomb {
+    width: 70px;
+    height: 70px;
+    font-size: 14px;
+    line-height: 70px;
+  }
+  #winContent h1 {
+    font-size: 22px;
+  }
+  #ctaBtn {
+    font-size: 20px;
+    padding: 15px 30px;
+  }
+}
+
+
+</style>
+
+
+<!-- 🎵 مؤثرات صوتية -->
+<audio id="collectSound" src="https://cdn.pixabay.com/download/audio/2021/08/04/audio_c38d179aa4.mp3?filename=collect-coin.mp3" preload="auto"></audio>
+<audio id="bombSound" src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_27e52a1fb7.mp3?filename=error-126627.mp3" preload="auto"></audio>
+<audio id="winSound" src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_4cfbd3d1b0.mp3?filename=success-1-6297.mp3" preload="auto"></audio>
+
+<script>
+/* ========== GAME SCRIPT ========== */
+const gameArea = document.getElementById('gameArea');
+const basket = document.getElementById('basket');
+const scoreBoard = document.getElementById('scoreBoard');
+const winScreen = document.getElementById('winScreen');
+const collectedServicesDiv = document.getElementById('collectedServices');
+const collectedPointsDiv = document.getElementById('collectedPoints');
+const winServiceName = document.getElementById('winServiceName');
+
+const serviceIndicators = {
+  'برمجة 💻': document.getElementById('prog'),
+  'برنامج كاشير 💾': document.getElementById('cashier'),
+  'إعلانات 📢': document.getElementById('ads'),
+  'خرائط جوجل 📍': document.getElementById('maps'),
+  'سوشيال ميديا 📱': document.getElementById('social')
+};
+
+let score = 0;
+const services = [
+  { name: 'برمجة 💻', points: 1, goal: 30, color: '#FFD700', class: 'prog' },
+  { name: 'برنامج كاشير 💾', points: 1, goal: 30, color: '#00FF7F', class: 'cashier' },
+  { name: 'إعلانات 📢', points: 1, goal: 30, color: '#1E90FF', class: 'ads' },
+  { name: 'خرائط جوجل 📍', points: 1, goal: 30, color: '#FF69B4', class: 'maps' },
+  { name: 'سوشيال ميديا 📱', points: 1, goal: 30, color: '#FFA500', class: 'social' }
+];
+
+let collectedCount = {};
+services.forEach(s => collectedCount[s.name] = 0);
+
+// 🟢 تعريف الأصوات
+const collectSound = document.getElementById("collectSound");
+const bombSound = document.getElementById("bombSound");
+const winSound = document.getElementById("winSound");
+
+// 🟡 تشغيل صوت عند جمع خدمة
+function playCollectSound() {
+  collectSound.currentTime = 0;
+  collectSound.play();
+}
+
+// 🔴 تشغيل صوت عند انفجار قنبلة
+function playBombSound() {
+  bombSound.currentTime = 0;
+  bombSound.play();
+}
+
+// 🟢 تشغيل صوت عند الفوز
+function playWinSound() {
+  winSound.currentTime = 0;
+  winSound.play();
+}
+
+document.addEventListener('mousemove', e => {
+  let x = e.clientX - gameArea.getBoundingClientRect().left - basket.offsetWidth / 2;
+  x = Math.max(0, Math.min(x, gameArea.offsetWidth - basket.offsetWidth));
+  basket.style.left = x + 'px';
+});
+document.addEventListener('touchmove', e => {
+  e.preventDefault();
+  let touch = e.touches[0];
+  let x = touch.clientX - gameArea.getBoundingClientRect().left - basket.offsetWidth / 2;
+  x = Math.max(0, Math.min(x, gameArea.offsetWidth - basket.offsetWidth));
+  basket.style.left = x + 'px';
+}, { passive: false });
+
+function updatePoints(service) {
+  const pointsDiv = collectedPointsDiv.querySelector(`.point.${service.class}`);
+  if (pointsDiv) {
+    pointsDiv.innerText = collectedCount[service.name];
+  }
+}
+
+function checkWin(serviceName) {
+  for (const s of services) {
+    if (collectedCount[s.name] >= s.goal) {
+      winServiceName.innerText = `الخدمة: ${s.name}`;
+      collectedServicesDiv.innerHTML = '';
+      for (const s of services) {
+        collectedServicesDiv.innerHTML += `<p>${s.name}: ${collectedCount[s.name]} نقطة</p>`;
+      }
+      winScreen.style.display = 'block';
+      playWinSound(); // 🎵 صوت الفوز
+      clearInterval(fallInterval);
+      return;
+    }
+  }
+}
+
+function createFallingItem() {
+  const isBomb = Math.random() < 0.15;
+  const div = document.createElement('div');
+  div.classList.add(isBomb ? 'bomb' : 'service');
+  if (!isBomb) {
+    const service = services[Math.floor(Math.random() * services.length)];
+    div.dataset.name = service.name;
+    div.dataset.class = service.class;
+    div.innerHTML = service.name;
+    div.style.background = service.color;
+  } else {
+    div.innerText = '💣';
+  }
+  div.style.left = Math.random() * (gameArea.offsetWidth - 70) + 'px';
+  div.style.top = '-70px';
+  gameArea.appendChild(div);
+
+  let horizDir = Math.random() < 0.5 ? -1 : 1;
+
+  function animate() {
+    let top = parseInt(div.style.top), left = parseInt(div.style.left);
+    if (top > gameArea.offsetHeight - 70) { div.remove(); return; }
+    div.style.top = top + 4 + 'px';
+    div.style.left = left + horizDir * 2 + 'px';
+    if (left < 0 || left > gameArea.offsetWidth - 70) horizDir *= -1;
+
+    let basketRect = basket.getBoundingClientRect();
+    let divRect = div.getBoundingClientRect();
+    if (!(divRect.right < basketRect.left || divRect.left > basketRect.right || divRect.bottom < basketRect.top || divRect.top > basketRect.bottom)) {
+      if (isBomb) {
+        playBombSound(); // 🎵 صوت القنبلة
+        for (const s of services) {
+          collectedCount[s.name] = Math.max(0, collectedCount[s.name] - 2);
+          serviceIndicators[s.name].innerText = `${s.name}: ${collectedCount[s.name]} / 30`;
+        }
+        score = Math.max(0, score - 2 * services.length);
+        scoreBoard.innerText = `Score: ${score}`;
+        alert('💣 انفجرت! خسرت 2 نقاط من كل خدمة!');
+      } else {
+        collectedCount[div.dataset.name]++;
+        serviceIndicators[div.dataset.name].innerText = `${div.dataset.name}: ${collectedCount[div.dataset.name]} / 30`;
+        score++;
+        updatePoints(services.find(s => s.name === div.dataset.name));
+        playCollectSound(); // 🎵 صوت تجميع الخدمة
+        checkWin(div.dataset.name);
+        scoreBoard.innerText = `Score: ${score}`;
+      }
+      div.remove();
+      return;
+    }
+    requestAnimationFrame(animate);
+  }
+  animate();
+}
+
+const fallInterval = setInterval(createFallingItem, 800);
+</script>
+
+
